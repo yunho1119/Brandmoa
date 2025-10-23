@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "brandmoa",
+    "slug": "brandmoa",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "brandmoa",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "이 앱은 제품을 촬영하여 브랜드와 제품 정보를 분석하기 위해 카메라에 접근합니다.",
+        "NSPhotoLibraryUsageDescription": "이 앱은 촬영한 제품 사진을 저장하기 위해 사진 라이브러리에 접근합니다."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "이 앱은 제품을 촬영하여 브랜드와 제품 정보를 분석하기 위해 카메라에 접근합니다.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff"
+        }
+      ]
+    ],
+    "packagerOpts": {
+      "dev": true,
+      "strict": false,
+      "minify": false
+    },
+    "developer": {
+      "tool": "expo-cli",
+      "projectRoot": "C:\\cursor_1\\brandmoa"
+    }
+  }
+}

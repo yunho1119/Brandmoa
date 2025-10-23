@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🚀 Start Brandmoa Project (포트 8081)",
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true
+      },
+      "runOptions": {
+        "instanceLimit": 1
+      },
+      "detail": "Expo Dev 서버를 포트 8081로 시작합니다 (LAN 모드)"
+    },
+    {
+      "label": "🔄 Start with Cache Clear",
+      "type": "npm",
+      "script": "start",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true
+      },
+      "detail": "캐시를 클리어하고 Expo 서버를 시작합니다"
+    },
+    {
+      "label": "🌐 Start with Tunnel",
+      "type": "npm",
+      "script": "start:tunnel",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "clear": true
+      },
+      "detail": "터널 모드로 Expo 서버를 시작합니다"
+    },
+    {
+      "label": "🔍 Check Port 8081",
+      "type": "shell",
+      "command": "netstat -ano | findstr :8081",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "detail": "포트 8081이 사용 중인지 확인합니다"
+    },
+    {
+      "label": "🧹 Kill Port 8081",
+      "type": "shell",
+      "command": "powershell -Command \"$conn = Get-NetTCPConnection -LocalPort 8081 -ErrorAction SilentlyContinue; if ($conn) { $proc = Get-Process -Id $conn[0].OwningProcess; Write-Host 'Killing process:' $proc.Name '(PID:' $proc.Id ')'; Stop-Process -Id $proc.Id -Force; Write-Host 'Port 8081 is now free' } else { Write-Host 'Port 8081 is already free' }\"",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "detail": "포트 8081을 사용 중인 프로세스를 종료합니다"
+    },
+    {
+      "label": "📊 Show All Expo Ports",
+      "type": "shell",
+      "command": "powershell -Command \"Write-Host '📊 Expo Ports Status:' -ForegroundColor Cyan; Write-Host ''; foreach ($port in 8081..8085) { $conn = Get-NetTCPConnection -LocalPort $port -ErrorAction SilentlyContinue; if ($conn) { $proc = Get-Process -Id $conn[0].OwningProcess -ErrorAction SilentlyContinue; Write-Host \"Port $port : 🔴 In Use ($($proc.Name))\" -ForegroundColor Red } else { Write-Host \"Port $port : 🟢 Available\" -ForegroundColor Green } }\"",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new",
+        "focus": true
+      },
+      "detail": "모든 Expo 포트(8081-8085)의 상태를 확인합니다"
+    },
+    {
+      "label": "⚡ Quick Start (Kill Port → Start)",
+      "dependsOn": [
+        "🧹 Kill Port 8081",
+        "🚀 Start Brandmoa Project (포트 8081)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "detail": "포트를 정리하고 프로젝트를 시작합니다"
+    }
+  ]
+}
+

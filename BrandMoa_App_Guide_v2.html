@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandMoa 앱 가이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Apple SD Gothic Neo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        .cover {
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            color: white;
+            padding: 80px 50px;
+            text-align: center;
+        }
+        
+        .cover h1 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .cover h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+        
+        .cover p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .screen-section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        .screen-title {
+            font-size: 20px;
+            color: #4A90E2;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #4A90E2;
+        }
+        
+        .screen-content {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+        
+        .screenshot {
+            flex: 0 0 300px;
+            text-align: center;
+        }
+        
+        .screenshot img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .screenshot-placeholder {
+            width: 300px;
+            height: 400px;
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .description {
+            flex: 1;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #4A90E2;
+        }
+        
+        .description h3 {
+            color: #4A90E2;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        
+        .description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .description li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .description li:before {
+            content: "•";
+            color: #4A90E2;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .key-features {
+            background: #E8F4FF;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        .key-features h4 {
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+        
+        .summary {
+            background: #E8F4FF;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .summary h3 {
+            font-size: 24px;
+            color: #4A90E2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .summary-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .summary-item:before {
+            content: "✓";
+            color: #4CAF50;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 16px;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .screen-content {
+                flex-direction: column;
+            }
+            .screenshot {
+                flex: none;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 표지 -->
+        <div class="cover">
+            <h1>BrandMoa</h1>
+            <h2>앱 가이드</h2>
+            <p>나와 함께하는 브랜드들과 소통하세요</p>
+        </div>
+        
+        <!-- 콘텐츠 -->
+        <div class="content">
+            <!-- 1. 홈 화면 -->
+            <div class="screen-section">
+                <h2 class="screen-title">1. 홈 화면 (Home)</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📱 홈 화면 스크린샷<br>
+                            (현재 적립금: 8,134P 표시)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>메인 대시보드</h3>
+                        <ul>
+                            <li>현재 적립금 실시간 표시</li>
+                            <li>나의 브랜드, 주간미션, 제품 촬영, 일일미션 바로가기</li>
+                            <li>24시간 브랜드 미션 (시간대별 브랜드 수집)</li>
+                            <li>AI 종합 분석 보기</li>
+                            <li>네이버페이 포인트 전환</li>
+                            <li>브랜드 타자게임</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>모든 주요 기능에 대한 원클릭 접근이 가능한 메인 허브</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 2. 회원가입 -->
+            <div class="screen-section">
+                <h2 class="screen-title">2. 회원가입 (Signup)</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📝 회원가입 화면<br>
+                            (Life Brand 선택)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>Life Brand 선택</h3>
+                        <ul>
+                            <li>20개 이상의 주요 브랜드 그리드 선택</li>
+                            <li>Tech: Apple, Google, Microsoft</li>
+                            <li>Social: Facebook, Instagram, Twitter</li>
+                            <li>개발: GitHub, LinkedIn, Discord</li>
+                            <li>미디어: TikTok, Youtube, Snapchat</li>
+                            <li>스트리밍: Spotify, Netflix, Twitch</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>개인화된 브랜드 경험을 위한 초기 설정</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 3. 제품 촬영 및 브랜드 평가 -->
+            <div class="screen-section">
+                <h2 class="screen-title">3. 제품 촬영 및 브랜드 평가</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📸 제품 촬영 화면<br>
+                            (AI 브랜드 인식)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>AI 기반 제품 인식</h3>
+                        <ul>
+                            <li>실제 제품 사진 촬영</li>
+                            <li>AI 자동 브랜드 인식</li>
+                            <li>제품명 자동 추출</li>
+                            <li>브랜드 만족도 별점 평가 (5점 척도)</li>
+                            <li>재구매 의사 평가</li>
+                            <li>종합 리뷰 작성</li>
+                            <li>구매일자 및 금액 입력</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>실제 제품 촬영으로 AI가 브랜드를 자동 인식하고 평가를 통해 포인트 획득</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 4. 나의 브랜드 -->
+            <div class="screen-section">
+                <h2 class="screen-title">4. 나의 브랜드 (MyBrand)</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🏠 나의 브랜드 화면<br>
+                            (촬영한 브랜드 갤러리)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>개인 브랜드 관리</h3>
+                        <ul>
+                            <li>내가 찍은 브랜드 갤러리 (클리오, 디프티크, 커피기계 등)</li>
+                            <li>팔로우한 브랜드 (Nike, Apple, Adidas, Starbucks)</li>
+                            <li>최근 활동 타임라인 (날짜별 그룹화)</li>
+                            <li>DNA 버튼으로 브랜드 DNA 분석 접근</li>
+                            <li>활동 타입별 아이콘 및 포인트 표시</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>개인화된 브랜드 컬렉션과 활동 내역을 한눈에 관리</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. 브랜드 DNA 분석 -->
+            <div class="screen-section">
+                <h2 class="screen-title">5. 브랜드 DNA 분석</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🧬 DNA 분석 화면<br>
+                            (가격 성향 x 브랜드 성향)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>개인 브랜드 성향 분석</h3>
+                        <ul>
+                            <li>가격 성향: 스마트 소비형 (78점)</li>
+                            <li>브랜드 성향: 트렌디 라이프 (85점)</li>
+                            <li>꾸준히 이용중인 브랜드 통계</li>
+                            <li>스타벅스 (15회), 나이키 (8회), 유니클로 (6회)</li>
+                            <li>추천 브랜드: 나이키 (95% 매치)</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>AI가 분석한 개인의 브랜드 소비 패턴과 성향</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 6. MBTI 성향 분석 -->
+            <div class="screen-section">
+                <h2 class="screen-title">6. MBTI 성향 기반 브랜드 분석</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🎯 MBTI 분석 화면<br>
+                            (ENFP, 가격 성향, 브랜드 오각형)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>심화 개인 분석</h3>
+                        <ul>
+                            <li>MBTI 성향: ENFP</li>
+                            <li>선호 카테고리: 스포츠·카페</li>
+                            <li>가격 민감도: 중</li>
+                            <li>구매 트리거: 디자인/리뷰</li>
+                            <li>브랜드 충성도: 높음</li>
+                            <li>자주 지출 금액대: 5,000원 - 15,000원</li>
+                            <li>브랜드 성향 오각형 차트</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>MBTI와 소비 패턴을 결합한 심화 개인화 분석</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 7. 내가 찍은 브랜드 갤러리 -->
+            <div class="screen-section">
+                <h2 class="screen-title">7. 내가 찍은 브랜드 갤러리</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📷 갤러리 화면<br>
+                            (17개 브랜드, 카테고리 필터)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>촬영 브랜드 관리</h3>
+                        <ul>
+                            <li>총 17개 브랜드 촬영</li>
+                            <li>카테고리 필터: 전체, 음료, 일반, 가전, 테크</li>
+                            <li>Oriental Brewery, 자르는선 inno.N 등</li>
+                            <li>각 브랜드별 촬영 횟수 표시</li>
+                            <li>새 브랜드 촬영 버튼</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>촬영한 모든 브랜드를 카테고리별로 정리하여 관리</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 8. 24시간 브랜드 미션 -->
+            <div class="screen-section">
+                <h2 class="screen-title">8. 24시간 브랜드 미션</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            ⏰ 24시간 미션 화면<br>
+                            (시간대별 브랜드 수집)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>시간대별 브랜드 수집</h3>
+                        <ul>
+                            <li>모닝 (6:00-12:00): +300P</li>
+                            <li>런치타임 (12:00-18:00): +350P</li>
+                            <li>이브닝 (18:00-22:00): +400P</li>
+                            <li>나이트 (22:00-6:00): +450P</li>
+                            <li>각 미션 0/3 진행률 표시</li>
+                            <li>체크리스트: 아침 식료품, 교통수단, 사무용품</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>하루 24시간 동안 시간대별로 다른 브랜드를 수집하는 미션</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 9. Brand 사진찍고 상품 받기 -->
+            <div class="screen-section">
+                <h2 class="screen-title">9. Brand 사진찍고 상품 받기</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🎁 브랜드 선택 화면<br>
+                            (스타벅스, 나이키, 아디다스 등)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>브랜드별 미션 선택</h3>
+                        <ul>
+                            <li>6개 브랜드 그리드 선택</li>
+                            <li>스타벅스, 나이키, 아디다스, 맥도날드, 애플, 샤넬</li>
+                            <li>각 브랜드당 50P 획득</li>
+                            <li>브랜드 로고와 카테고리 표시</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>원하는 브랜드를 선택하여 촬영 미션 수행</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 10. 팔로우한 브랜드 -->
+            <div class="screen-section">
+                <h2 class="screen-title">10. 팔로우한 브랜드</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            👥 팔로우 브랜드 화면<br>
+                            (카테고리별 분류)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>카테고리별 브랜드 관리</h3>
+                        <ul>
+                            <li>스포츠: Nike, Adidas, Under Armour</li>
+                            <li>카페/푸드: Starbucks, Twosome, McDonald's</li>
+                            <li>전자/테크: Apple, Samsung, Sony</li>
+                            <li>패션/뷰티: ZARA, UNIQLO, Chanel</li>
+                            <li>모빌리티: 기타 브랜드들</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>관심 있는 브랜드를 카테고리별로 팔로우하여 관리</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 11. 주간미션 -->
+            <div class="screen-section">
+                <h2 class="screen-title">11. 주간미션</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📅 주간미션 화면<br>
+                            (브랜드 요청 미션)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>브랜드 스폰서 미션</h3>
+                        <ul>
+                            <li>스타벅스 신메뉴 사진 업로드 (150P, 텀블러 추첨)</li>
+                            <li>나이키 신발 리뷰 작성 (180P, 에어맥스 추첨)</li>
+                            <li>샤넬 향수 체험기 (250P, 미니 향수 추첨)</li>
+                            <li>카카오게임 체험하기</li>
+                            <li>기간: 2025.01.15 - 2025.02.15</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>브랜드가 직접 요청하는 미션으로 상품 추첨 기회 제공</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 12. 일일미션 -->
+            <div class="screen-section">
+                <h2 class="screen-title">12. 일일미션</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📋 일일미션 화면<br>
+                            (2/4 완료, 150P 획득)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>매일 갱신 미션</h3>
+                        <ul>
+                            <li>오늘의 진행률: 2/4 완료 (50%)</li>
+                            <li>완료: 커피브랜드 촬영 (50P), 편의점 인증샷 (100P)</li>
+                            <li>미완료: CU 우유빵 (300P), 스즈 (400P)</li>
+                            <li>매일 새로운 미션 제공</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>매일 갱신되는 다양한 미션으로 꾸준한 포인트 획득</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 13. 이번 주 진행률 -->
+            <div class="screen-section">
+                <h2 class="screen-title">13. 이번 주 진행률</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📊 진행률 화면<br>
+                            (9/40 완료, 23%, 2440P)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>주간 통계 대시보드</h3>
+                        <ul>
+                            <li>완료한 미션: 9개</li>
+                            <li>남은 미션: 31개</li>
+                            <li>획득 포인트: 2440P</li>
+                            <li>진행률: 9/40 완료 (23%)</li>
+                            <li>카테고리별 미션: 음식, 패션, 뷰티, 가전 등 각 5개</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>주간 활동 현황을 시각적으로 확인하고 목표 달성률 추적</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 14. 브랜드 타자게임 -->
+            <div class="screen-section">
+                <h2 class="screen-title">14. 브랜드 타자게임</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🎮 타자게임 화면<br>
+                            (스타벅스 키워드 입력)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>브랜드 키워드 게임</h3>
+                        <ul>
+                            <li>스타벅스 타자 게임</li>
+                            <li>점수: 0, 생명: 3, 시간: 17초</li>
+                            <li>떨어지는 키워드: 사이렌오더, 카페라떼</li>
+                            <li>이벤트: '할인쿠폰' 입력 시 보너스 포인트</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>브랜드 관련 키워드를 입력하는 게임으로 재미와 포인트 동시 획득</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 15. 플레이할 브랜드 선택 -->
+            <div class="screen-section">
+                <h2 class="screen-title">15. 플레이할 브랜드 선택</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🎯 브랜드 선택 화면<br>
+                            (6개 브랜드 그리드)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>게임용 브랜드 선택</h3>
+                        <ul>
+                            <li>스타벅스, 나이키, 아디다스, 맥도날드, 애플, 샤넬</li>
+                            <li>각 브랜드 로고 표시</li>
+                            <li>선택한 브랜드의 상품명, 관련 용어가 게임에 등장</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>타자게임에서 사용할 브랜드를 선택하여 개인화된 게임 경험</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 16. AI 종합 분석 - 종합 요약 -->
+            <div class="screen-section">
+                <h2 class="screen-title">16. AI 종합 분석 - 종합 요약</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            🤖 AI 분석 화면<br>
+                            (촬영 18장, 미션 9개, 브랜드 17개)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>AI 기반 종합 분석</h3>
+                        <ul>
+                            <li>촬영한 제품: 18장</li>
+                            <li>완료한 미션: 9개</li>
+                            <li>다양한 브랜드: 17개</li>
+                            <li>브랜드 다양성: 94%</li>
+                            <li>가장 많이 촬영: 애플 (2회)</li>
+                            <li>브랜드 탐험가 점수: 94점</li>
+                            <li>평균 인식 신뢰도: 85.4%</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>AI가 분석한 사용자의 브랜드 활동 패턴과 통계</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 17. AI 종합 분석 - 트렌드 분석 -->
+            <div class="screen-section">
+                <h2 class="screen-title">17. AI 종합 분석 - 트렌드 분석</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            📈 트렌드 분석 화면<br>
+                            (쇼핑 성향, 라이프스타일)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>심화 트렌드 분석</h3>
+                        <ul>
+                            <li>현재 인기: AI 기반 개인화, 메타버스 브랜딩</li>
+                            <li>성장 브랜드: 친환경, 로컬 브랜드</li>
+                            <li>구매 성향: 계획성 70% VS 충동구매 30%</li>
+                            <li>브랜드 충성도: 높음</li>
+                            <li>라이프스타일: 프리미엄 라이프스타일러</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>사용자의 쇼핑 성향과 라이프스타일을 종합 분석</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 18. AI 종합 분석 - 추천 -->
+            <div class="screen-section">
+                <h2 class="screen-title">18. AI 종합 분석 - 추천</h2>
+                <div class="screen-content">
+                    <div class="screenshot">
+                        <div class="screenshot-placeholder">
+                            ⭐ AI 추천 화면<br>
+                            (추천 Brand & Wish Brand)
+                        </div>
+                    </div>
+                    <div class="description">
+                        <h3>AI 기반 브랜드 추천</h3>
+                        <ul>
+                            <li>AI 추천: 아디다스, 투썸플레이스, 자라, 맥도날드</li>
+                            <li>Wish Brand: 애플, 삼성, LG, 구찌</li>
+                            <li>추천 이유: 스포츠 선호도, 프리미엄 카페 관심</li>
+                            <li>패션 트렌드 민감성, 패스트푸드 관심도</li>
+                        </ul>
+                        <div class="key-features">
+                            <h4>핵심 기능</h4>
+                            <p>개인의 브랜드 성향을 분석하여 맞춤형 브랜드 추천</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 주요 기능 요약 -->
+            <div class="summary">
+                <h3>🎯 주요 기능 요약</h3>
+                <div class="summary-grid">
+                    <div class="summary-item">실제 제품 사진 촬영 및 AI 브랜드 인식</div>
+                    <div class="summary-item">브랜드 평가 및 리뷰 작성으로 포인트 획득</div>
+                    <div class="summary-item">개인 브랜드 DNA 분석 (MBTI, 가격성향)</div>
+                    <div class="summary-item">24시간 시간대별 브랜드 미션</div>
+                    <div class="summary-item">일일/주간 미션 통한 포인트 적립</div>
+                    <div class="summary-item">AI 기반 종합 브랜드 분석 및 추천</div>
+                    <div class="summary-item">브랜드 타자게임 등 게임화 요소</div>
+                    <div class="summary-item">네이버페이 포인트 전환</div>
+                    <div class="summary-item">촬영한 브랜드 갤러리 관리</div>
+                    <div class="summary-item">팔로우한 브랜드 관리 및 트래킹</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 푸터 -->
+        <div class="footer">
+            <p>© 2025 BrandMoa. All rights reserved.</p>
+            <p>BrandMoa와 함께 브랜드를 발견하고 소통하세요!</p>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
