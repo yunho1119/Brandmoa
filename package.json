@@ -12,7 +12,9 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "clean": "expo r -c && npm cache clean --force",
-    "reset": "expo r -c && rm -rf node_modules && npm install"
+    "reset": "expo r -c && rm -rf node_modules && npm install",
+    "git:push": "git add . && git commit -m \"코드 업데이트\" && git push",
+    "git:save": "git add . && git commit -m"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
